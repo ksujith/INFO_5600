@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Art of the Reference Interview: A Visual Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F9FA;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flowchart-step {
+            position: relative;
+            padding-left: 3.5rem;
+        }
+        .flowchart-step:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            left: 1.5rem;
+            top: 4rem;
+            bottom: -2rem;
+            width: 2px;
+            background-color: #87CEEB;
+        }
+        .flowchart-number {
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #FFFFFF;
+            background-color: #1E90FF;
+            border: 4px solid #F8F9FA;
+        }
+        .chat-window {
+            height: 300px;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+        }
+        .chat-message {
+            margin-bottom: 0.75rem;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            max-width: 80%;
+        }
+        .user-message {
+            background-color: #1E90FF;
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+        .model-message {
+            background-color: #e5e7eb;
+            color: #1f2937;
+            margin-right: auto;
+        }
+        .chat-sender {
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(0, 0, 0, 0.1);
+            border-left-color: #1E90FF;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-[#273444]">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-[#1E90FF] mb-2">The Art of the Reference Interview</h1>
+            <p class="text-lg md:text-xl text-gray-600">A Visual Guide to Finding the <span class="font-bold">Real</span> Question</p>
+        </header>
+
+        <section id="definition" class="mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8 border-l-4 border-[#1E90FF]">
+                <h2 class="text-2xl font-bold text-[#273444] mb-4">What is a Reference Interview?</h2>
+                <blockquote class="text-lg text-gray-700 italic">
+                    "A reference interview is a conversation between a library user and an information professional. Its purpose is to go beyond the user's initial question to discover their real information need. It's a key process that helps the professional find the most relevant and useful resources, ensuring the user's actual question is answered."
+                </blockquote>
+            </div>
+        </section>
+
+        <section id="problem" class="mb-12">
+             <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-center text-[#273444] mb-6">Bridging the Gap: From Query to Need</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-center">
+                    <div class="bg-sky-100 p-4 rounded-lg">
+                        <p class="text-4xl mb-2">❓</p>
+                        <p class="font-semibold text-sky-800">The Initial Question</p>
+                        <p class="text-gray-600 text-sm">"Where are the books on 'boats'?"</p>
+                    </div>
+                    <div class="text-5xl font-bold text-[#1E90FF] text-center hidden md:block">&rarr;</div>
+                     <div class="text-5xl font-bold text-[#1E90FF] text-center md:hidden">&darr;</div>
+                    <div class="bg-green-100 p-4 rounded-lg">
+                         <p class="text-4xl mb-2">💡</p>
+                        <p class="font-semibold text-green-800">The Real Information Need</p>
+                        <p class="text-gray-600 text-sm">"I need academic sources on the economic impact of container shipping."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="process" class="mb-12">
+            <h2 class="text-3xl font-bold text-center text-[#273444] mb-8">The 5-Step Process in Action</h2>
+            <div class="space-y-8">
+
+                <div class="flowchart-step">
+                    <div class="flowchart-number">1</div>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-xl font-bold text-[#4682B4] mb-2">Welcoming & Approachability</h3>
+                        <p class="text-gray-700 mb-3">Create a welcoming and non-judgmental space. Use open body language, make eye contact, and be approachable to encourage the user to ask their question comfortably.</p>
+                        <p class="text-sm font-semibold text-gray-500">Example: <span class="italic text-gray-800">"Hi there! How can I help you?"</span></p>
+                    </div>
+                </div>
+
+                <div class="flowchart-step">
+                    <div class="flowchart-number">2</div>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-xl font-bold text-[#4682B4] mb-2">Listening & Clarifying</h3>
+                        <p class="text-gray-700 mb-3">Actively listen to the user's initial question, then use open-ended probing questions to understand the context and the real need behind the query. Paraphrase to ensure understanding.</p>
+                        <p class="text-sm font-semibold text-gray-500">Example: <span class="italic text-gray-800">"Can you tell me a bit about what you're using this for? Is it for a specific project?"</span></p>
+                    </div>
+                </div>
+
+                <div class="flowchart-step">
+                    <div class="flowchart-number">3</div>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-xl font-bold text-[#4682B4] mb-2">Search & Strategize</h3>
+                        <p class="text-gray-700 mb-3">Based on the clarified need, formulate a search strategy. Explain this strategy to the user to involve them in the process and teach them valuable research skills.</p>
+                        <p class="text-sm font-semibold text-gray-500">Example: <span class="italic text-gray-800">"Based on that, our databases will be better. Let's try these keywords..."</span></p>
+                    </div>
+                </div>
+
+                <div class="flowchart-step">
+                    <div class="flowchart-number">4</div>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-xl font-bold text-[#4682B4] mb-2">Answer & Instruct</h3>
+                        <p class="text-gray-700 mb-3">Present the information or resources found. Crucially, this step often includes instructing the user on how to access, use, and cite the resource, empowering them for future research.</p>
+                        <p class="text-sm font-semibold text-gray-500">Example: <span class="italic text-gray-800">"This article looks promising. Let me show you how to find the full text."</span></p>
+                    </div>
+                </div>
+                
+                <div class="flowchart-step">
+                    <div class="flowchart-number">5</div>
+                     <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-xl font-bold text-[#4682B4] mb-2">Follow-Up</h3>
+                        <p class="text-gray-700 mb-3">The crucial final step to ensure the user's real need was met. This closes the conversational loop and confirms that the interview was successful.</p>
+                        <p class="text-sm font-semibold text-gray-500">Example: <span class="italic text-gray-800">"Does this information fully answer your question?"</span></p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="techniques" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-center text-[#273444] mb-2">Effective Interview Techniques</h2>
+                <p class="text-center text-gray-600 mb-6">Certain questioning techniques are far more effective at uncovering a user's true need. This chart illustrates the relative effectiveness of open-ended questions versus more restrictive ones.</p>
+                <div class="chart-container">
+                    <canvas id="techniquesChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="ai-practice" class="mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-center text-[#273444] mb-2">✨ Practice Your Skills: AI Role-Play</h2>
+                <p class="text-center text-gray-600 mb-6">Test your reference interview skills! An AI-powered 'student' has a vague question. Your goal is to use the 5 steps to discover their *real* information need.</p>
+                
+                <div class="flex justify-center mb-4">
+                    <button id="startScenarioBtn" class="bg-[#1E90FF] text-white font-bold py-2 px-6 rounded-lg hover:bg-[#4682B4] transition duration-200 shadow-md disabled:opacity-50">
+                        Start New Scenario
+                    </button>
+                </div>
+
+                <div id="chatWindow" class="chat-window">
+                    <p class="text-gray-500 text-center italic">Click "Start New Scenario" to begin your practice session.</p>
+                </div>
+
+                <div id="loadingSpinner" class="flex justify-center items-center mb-4 hidden">
+                    <div class="spinner"></div>
+                    <p class="ml-2 text-gray-600">AI is thinking...</p>
+                </div>
+
+                <div class="flex gap-2">
+                    <input type="text" id="userInput" class="flex-grow border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-[#1E90FF]" placeholder="Type your response here..." disabled>
+                    <button id="sendBtn" class="bg-[#1E90FF] text-white font-bold py-3 px-5 rounded-lg hover:bg-[#4682B4] transition duration-200 shadow-md disabled:opacity-50" disabled>
+                        Send
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="references">
+            <div class="bg-gray-100 rounded-lg p-6 border-t-2 border-gray-200">
+                 <h2 class="text-xl font-bold text-[#273444] mb-4">References (APA 7th Edition)</h2>
+                 <ul class="space-y-2 text-sm text-gray-600">
+                    <li>Cassell, K. A., & Hiremath, U. (2018). <em>Reference and information services: An introduction</em> (4th ed.). ALA Neal-Schuman.</li>
+                    <li>Reference and User Services Association (RUSA). (2013). <em>Guidelines for behavioral performance of reference and information service providers</em>. American Library Association. https://www.ala.org/rusa/resources/guidelines/guidelinesbehavioral</li>
+                 </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const processLabel = (label) => {
+                const maxLength = 16;
+                if (label.length <= maxLength) return label;
+                
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+
+                words.forEach(word => {
+                    if ((currentLine + ' ' + word).trim().length > maxLength) {
+                        lines.push(currentLine.trim());
+                        currentLine = word;
+                    } else {
+                        currentLine = (currentLine + ' ' + word).trim();
+                    }
+                });
+                if (currentLine) {
+                    lines.push(currentLine);
+                }
+                return lines;
+            };
+
+            const originalLabels = ['Open-Ended Questions', 'Paraphrasing & Restating', 'Closed (Yes/No) Questions'];
+            const chartLabels = originalLabels.map(processLabel);
+            
+            const ctx = document.getElementById('techniquesChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: chartLabels,
+                    datasets: [{
+                        label: 'Relative Effectiveness Score',
+                        data: [90, 85, 40],
+                        backgroundColor: [
+                            '#1E90FF',
+                            '#4682B4',
+                            '#87CEEB'
+                        ],
+                        borderColor: [
+                            '#1E90FF',
+                            '#4682B4',
+                            '#87CEEB'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                             grid: {
+                                color: '#e5e7eb',
+                            }
+                        },
+                        y: {
+                             grid: {
+                                display: false,
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                      return label.join(' ');
+                                    } else {
+                                      return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const startScenarioBtn = document.getElementById('startScenarioBtn');
+            const chatWindow = document.getElementById('chatWindow');
+            const userInput = document.getElementById('userInput');
+            const sendBtn = document.getElementById('sendBtn');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+
+            let chatHistory = [];
+            let currentScenario = {};
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            const callGemini = async (payload, isJson = false, retries = 3, delay = 1000) => {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 429 && retries > 0) {
+                            await new Promise(res => setTimeout(res, delay));
+                            return callGemini(payload, isJson, retries - 1, delay * 2);
+                        }
+                        throw new Error(`API Error: ${response.statusText}`);
+                    }
+
+                    const result = await response.json();
+                    
+                    if (isJson) {
+                         if (result.candidates && result.candidates.length > 0 &&
+                             result.candidates[0].content && result.candidates[0].content.parts &&
+                             result.candidates[0].content.parts.length > 0) {
+                            const jsonText = result.candidates[0].content.parts[0].text;
+                            return JSON.parse(jsonText);
+                         } else {
+                            throw new Error("Invalid JSON response structure from API.");
+                         }
+                    } else {
+                        if (result.candidates && result.candidates[0].content?.parts?.[0]?.text) {
+                            return result;
+                        } else {
+                             throw new Error("Invalid text response structure from API.");
+                        }
+                    }
+                } catch (error) {
+                    addMessageToChat('System', `Error: ${error.message}. Please try again.`);
+                    return null;
+                }
+            };
+            
+            const addMessageToChat = (sender, message) => {
+                const messageEl = document.createElement('div');
+                messageEl.classList.add('chat-message');
+                
+                let senderName, senderClass;
+                if (sender === 'Librarian') {
+                    senderName = 'You (Librarian)';
+                    senderClass = 'user-message';
+                } else if (sender === 'Student') {
+                    senderName = 'Student';
+                    senderClass = 'model-message';
+                } else {
+                    senderName = 'System';
+                    senderClass = 'model-message';
+                }
+                
+                messageEl.classList.add(senderClass);
+                messageEl.innerHTML = `<div class="chat-sender">${senderName}</div><div>${message}</div>`;
+                chatWindow.appendChild(messageEl);
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+            };
+            
+            const toggleChatControls = (enable) => {
+                startScenarioBtn.disabled = !enable;
+                userInput.disabled = !enable;
+                sendBtn.disabled = !enable;
+                if(enable) {
+                    loadingSpinner.classList.add('hidden');
+                } else {
+                    loadingSpinner.classList.remove('hidden');
+                }
+            };
+
+            const startScenario = async () => {
+                toggleChatControls(false);
+                chatWindow.innerHTML = '';
+                chatHistory = [];
+                
+                const scenarioGenerationPrompt = `
+                    Generate a brief, one-sentence persona for a library user and their vague, one-sentence initial question. 
+                    Then, describe their *real*, more complex information need in one sentence.
+                    Example: 
+                    Persona: A first-year biology student. 
+                    Vague Question: 'Where are the science books?' 
+                    Real Need: 'I need to find peer-reviewed articles on CRISPR gene editing for a 10-page ethics paper.'
+                `;
+                
+                const payload = {
+                    contents: [{ parts: [{ text: scenarioGenerationPrompt }] }],
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: {
+                            type: "OBJECT",
+                            properties: {
+                                "persona": { "type": "STRING" },
+                                "vagueQuestion": { "type": "STRING" },
+                                "realNeed": { "type": "STRING" }
+                            },
+                            required: ["persona", "vagueQuestion", "realNeed"]
+                        }
+                    }
+                };
+
+                const scenario = await callGemini(payload, true);
+                
+                if (scenario) {
+                    currentScenario = scenario;
+                    const systemPrompt = `You are ${scenario.persona}. Your *real* information need is '${scenario.realNeed}'. The user is a librarian trying to help you. Do not reveal your real need easily. Respond naturally to their questions. Only reveal more of your need if they ask good, open-ended, probing questions, just like in a reference interview. Keep your answers conversational and not too long.`;
+                    
+                    chatHistory = [{ 
+                        role: "system", 
+                        parts: [{ text: systemPrompt }] 
+                    }];
+                    
+                    addMessageToChat('Student', scenario.vagueQuestion);
+                    chatHistory.push({ 
+                        role: "model", 
+                        parts: [{ text: scenario.vagueQuestion }] 
+                    });
+                    
+                    toggleChatControls(true);
+                    userInput.disabled = false;
+                    sendBtn.disabled = false;
+                } else {
+                    addMessageToChat('System', 'Failed to start scenario. Please try again.');
+                    toggleChatControls(true);
+                }
+            };
+
+            const handleSend = async () => {
+                const message = userInput.value.trim();
+                if (!message) return;
+                
+                addMessageToChat('Librarian', message);
+                userInput.value = '';
+                chatHistory.push({ role: "user", parts: [{ text: message }] });
+                
+                toggleChatControls(false);
+                userInput.disabled = true;
+                sendBtn.disabled = true;
+
+                const chatPayload = {
+                    contents: chatHistory.filter(msg => msg.role !== 'system'),
+                    systemInstruction: chatHistory[0]
+                };
+
+                const response = await callGemini(chatPayload, false);
+
+                if (response) {
+                    const aiMessage = response.candidates[0].content.parts[0].text;
+                    addMessageToChat('Student', aiMessage);
+                    chatHistory.push({ role: "model", parts: [{ text: aiMessage }] });
+                } else {
+                    addMessageToChat('System', 'Error receiving response. Please try sending your message again.');
+                }
+                
+                toggleChatControls(true);
+                userInput.disabled = false;
+                sendBtn.disabled = false;
+                userInput.focus();
+            };
+
+            startScenarioBtn.addEventListener('click', startScenario);
+            sendBtn.addEventListener('click', handleSend);
+            userInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    handleSend();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
+
